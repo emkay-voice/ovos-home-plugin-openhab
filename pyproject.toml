@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-home-plugin-openhab"
+version = "0.1.0a1"
+description = "openHAB as a brand of ovos-PHAL-plugin-home: openHAB's semantic model - locations, equipment and points - in the one home, over openHAB's own REST API and event stream, all in the house. Made for Emkay."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "smart-home", "openhab", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Home Automation",
+]
+dependencies = ["ovos-PHAL-plugin-home>=0.1.0", "aiohttp>=3.9", "zeroconf"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-home-plugin-openhab"
+Issues = "https://github.com/emkay-voice/ovos-home-plugin-openhab/issues"
+Contract = "https://github.com/emkay-voice/ovos-PHAL-plugin-home/blob/main/SPEC.md"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-home-plugin-openhab/main/icon.png"
+
+[project.entry-points."opm.home"]
+openhab = "ovos_home_plugin_openhab:OpenHABBrand"
+
+[tool.setuptools]
+packages = ["ovos_home_plugin_openhab"]

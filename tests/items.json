@@ -1,0 +1,343 @@
+[
+    {
+        "link": "http://localhost:18080/rest/items/Blind",
+        "state": "30",
+        "metadata": {
+            "semantics": {
+                "value": "Equipment_Blinds",
+                "config": {
+                    "hasLocation": "gStue"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Rollershutter",
+        "name": "Blind",
+        "label": "Rullegardin",
+        "tags": [
+            "Blinds"
+        ],
+        "groupNames": [
+            "gStue"
+        ]
+    },
+    {
+        "members": [],
+        "link": "http://localhost:18080/rest/items/gStue",
+        "state": "NULL",
+        "metadata": {
+            "synonyms": {
+                "value": "dagligstue"
+            },
+            "semantics": {
+                "value": "Location_Indoor_Room_LivingRoom"
+            }
+        },
+        "editable": false,
+        "type": "Group",
+        "name": "gStue",
+        "label": "Stue",
+        "tags": [
+            "LivingRoom"
+        ],
+        "groupNames": []
+    },
+    {
+        "members": [],
+        "link": "http://localhost:18080/rest/items/gTermo",
+        "state": "NULL",
+        "metadata": {
+            "semantics": {
+                "value": "Equipment_RadiatorControl",
+                "config": {
+                    "hasLocation": "gStue"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Group",
+        "name": "gTermo",
+        "label": "Termostat",
+        "tags": [
+            "RadiatorControl"
+        ],
+        "groupNames": [
+            "gStue"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Loft_Power",
+        "state": "ON",
+        "metadata": {
+            "semantics": {
+                "value": "Point_Control_Switch",
+                "config": {
+                    "relatesTo": "Property_Light",
+                    "isPointOf": "gLoft"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Switch",
+        "name": "Loft_Power",
+        "label": "Loftlampe t\u00e6nd",
+        "tags": [
+            "Light",
+            "Switch"
+        ],
+        "groupNames": [
+            "gLoft"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Smoke",
+        "state": "OFF",
+        "metadata": {
+            "semantics": {
+                "value": "Point_Alarm",
+                "config": {
+                    "relatesTo": "Property_Smoke",
+                    "isPointOf": "gSmoke"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Switch",
+        "name": "Smoke",
+        "label": "R\u00f8g",
+        "tags": [
+            "Smoke",
+            "Alarm"
+        ],
+        "groupNames": [
+            "gSmoke"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Lock",
+        "state": "OFF",
+        "metadata": {
+            "semantics": {
+                "value": "Equipment_Lock",
+                "config": {
+                    "hasLocation": "gStue"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Switch",
+        "name": "Lock",
+        "label": "Hovedd\u00f8r",
+        "tags": [
+            "Lock"
+        ],
+        "groupNames": [
+            "gStue"
+        ]
+    },
+    {
+        "members": [],
+        "link": "http://localhost:18080/rest/items/gSmoke",
+        "state": "NULL",
+        "metadata": {
+            "semantics": {
+                "value": "Equipment_Sensor_SmokeDetector",
+                "config": {
+                    "hasLocation": "gKitchen"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Group",
+        "name": "gSmoke",
+        "label": "R\u00f8galarm",
+        "tags": [
+            "SmokeDetector"
+        ],
+        "groupNames": [
+            "gKitchen"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/NotSemantic",
+        "state": "NULL",
+        "editable": false,
+        "type": "Switch",
+        "name": "NotSemantic",
+        "label": "Ikke med",
+        "tags": [],
+        "groupNames": []
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Loft_Dim",
+        "state": "60",
+        "metadata": {
+            "semantics": {
+                "value": "Point_Control",
+                "config": {
+                    "relatesTo": "Property_Light",
+                    "isPointOf": "gLoft"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Dimmer",
+        "name": "Loft_Dim",
+        "label": "Loftlampe lysstyrke",
+        "tags": [
+            "Light",
+            "Control"
+        ],
+        "groupNames": [
+            "gLoft"
+        ]
+    },
+    {
+        "members": [],
+        "link": "http://localhost:18080/rest/items/gKitchen",
+        "state": "NULL",
+        "metadata": {
+            "semantics": {
+                "value": "Location_Indoor_Room_Kitchen"
+            }
+        },
+        "editable": false,
+        "type": "Group",
+        "name": "gKitchen",
+        "label": "K\u00f8kken",
+        "tags": [
+            "Kitchen"
+        ],
+        "groupNames": []
+    },
+    {
+        "members": [],
+        "link": "http://localhost:18080/rest/items/gLoft",
+        "state": "NULL",
+        "metadata": {
+            "synonyms": {
+                "value": "lampen over bordet"
+            },
+            "semantics": {
+                "value": "Equipment_Lightbulb",
+                "config": {
+                    "hasLocation": "gStue"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Group",
+        "name": "gLoft",
+        "label": "Loftlampe",
+        "tags": [
+            "Lightbulb"
+        ],
+        "groupNames": [
+            "gStue"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Termo_Temp",
+        "state": "20.5 \u00b0C",
+        "stateDescription": {
+            "pattern": "%.0f %unit%",
+            "readOnly": false,
+            "options": []
+        },
+        "unitSymbol": "\u00b0C",
+        "metadata": {
+            "semantics": {
+                "value": "Point_Measurement",
+                "config": {
+                    "relatesTo": "Property_Temperature",
+                    "isPointOf": "gTermo"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Number:Temperature",
+        "name": "Termo_Temp",
+        "label": "Temperatur",
+        "tags": [
+            "Temperature",
+            "Measurement"
+        ],
+        "groupNames": [
+            "gTermo"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Strip",
+        "state": "240,100,40",
+        "metadata": {
+            "semantics": {
+                "value": "Equipment_Lightbulb",
+                "config": {
+                    "hasLocation": "gKitchen"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Color",
+        "name": "Strip",
+        "label": "Lysk\u00e6de",
+        "tags": [
+            "Lightbulb"
+        ],
+        "groupNames": [
+            "gKitchen"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Termo_Set",
+        "state": "21 \u00b0C",
+        "stateDescription": {
+            "pattern": "%.0f %unit%",
+            "readOnly": false,
+            "options": []
+        },
+        "unitSymbol": "\u00b0C",
+        "metadata": {
+            "semantics": {
+                "value": "Point_Setpoint",
+                "config": {
+                    "relatesTo": "Property_Temperature",
+                    "isPointOf": "gTermo"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Number:Temperature",
+        "name": "Termo_Set",
+        "label": "\u00d8nsket temperatur",
+        "tags": [
+            "Setpoint",
+            "Temperature"
+        ],
+        "groupNames": [
+            "gTermo"
+        ]
+    },
+    {
+        "link": "http://localhost:18080/rest/items/Window",
+        "state": "CLOSED",
+        "metadata": {
+            "semantics": {
+                "value": "Equipment_Window",
+                "config": {
+                    "hasLocation": "gKitchen"
+                }
+            }
+        },
+        "editable": false,
+        "type": "Contact",
+        "name": "Window",
+        "label": "Vindue",
+        "tags": [
+            "Window"
+        ],
+        "groupNames": [
+            "gKitchen"
+        ]
+    }
+]
