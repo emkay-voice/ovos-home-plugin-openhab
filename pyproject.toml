@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Home Automation",
 ]
-dependencies = ["ovos-PHAL-plugin-home>=0.1.0", "aiohttp>=3.9", "zeroconf"]
+dependencies = ["ovos-PHAL-plugin-home>=0.2.0", "aiohttp>=3.9", "zeroconf"]
 
 [project.optional-dependencies]
 test = ["pytest"]

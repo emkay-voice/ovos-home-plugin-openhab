@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from ovos_bus_client.message import Message
 
-from ovos_home_plugin_openhab import OpenHABBrand, build_home, commands, number
+from ovos_home_plugin_openhab import OpenHABBrand, address, build_home, commands, number
 from ovos_phal_plugin_home import BrandStorage, HomePlugin
 
 ITEMS = json.loads((Path(__file__).parent / "items.json").read_text())
@@ -102,6 +102,21 @@ def push(p, brand, item, value, old):
 def test_numbers():
     assert number("20.5 °C") == 20.5 and number("68 °F") == 20.0
     assert number("1.2 kW") == 1200 and number("NULL") is None and number("45") == 45
+
+
+def test_what_is_typed_as_the_address():
+    assert address("192.168.1.70") == "http://192.168.1.70:8080"
+    assert address("openhab.local:8081/") == "http://openhab.local:8081"
+    assert address("https://oh.example") == "https://oh.example" and address("") == ""
+
+
+def test_connected_on_the_page(tmp_path):
+    storage = BrandStorage(tmp_path, "openhab")
+    brand = OpenHABBrand({}, storage)
+    assert not brand.paired and brand.settings == {"address": "url", "key": "token"}
+    storage.set("url", "192.168.1.70")
+    storage.set("token", "oh.emkay.x")
+    assert brand.paired and brand.url == "http://192.168.1.70:8080" and brand.token == "oh.emkay.x"
 
 
 def test_the_semantic_model():

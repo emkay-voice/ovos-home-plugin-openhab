@@ -38,17 +38,7 @@ Items that are not in the semantic model are left out. To add something, give it
 
 In the control panel's page **Home**, under Brands: **Find and pair**. There is nothing to press – the brand checks that openHAB answers and remembers where it is.
 
-If openHAB only lets signed-in users in (Settings → API Security, *Allow Implicit User Role* off), make an API token under your profile in openHAB's UI and put it in the settings. To name openHAB yourself:
-
-```json
-"PHAL": {
-  "ovos-PHAL-plugin-home": {
-    "brands": {
-      "openhab": {"url": "http://192.168.1.70:8080", "token": "oh.emkay.…"}
-    }
-  }
-}
-```
+If openHAB isn't found, or only lets signed-in users in (Settings → API Security, *Allow Implicit User Role* off): make an API token under your profile in openHAB's UI, and on the page's form **Connect a brand** choose openHAB and fill in its address (`192.168.1.70` is enough – the port 8080 is added) and the token as the key. The token is kept in the house, never in `mycroft.conf`.
 
 ## Tested
 

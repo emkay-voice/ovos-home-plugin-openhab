@@ -9,8 +9,9 @@ names, and the UI's scenes (rules tagged ``Scene``) become scenes.
 
 It talks to openHAB's REST API and follows its event stream (server-sent
 events), so changes come as they happen. openHAB is found on the network by
-mDNS. If openHAB only allows signed-in users, an API token (made under your
-profile in openHAB's UI) goes in the settings as ``token``.
+mDNS and paired with "Find and pair" on the control panel's page Home. If
+openHAB only lets signed-in users in, its address and an API token (made under
+your profile in openHAB's UI) go in the page's form "Connect a brand".
 
 Locks, garage doors, gates and alarm systems are never part of the home.
 """
@@ -330,6 +331,19 @@ def commands(dev_fields: dict[str, dict], values: dict, current: dict) -> list[t
     return out
 
 
+def address(text: str) -> str:
+    """What was typed – '192.168.1.70', 'openhab.local:8080/', a full URL – as openHAB's URL."""
+    text = (text or "").strip().rstrip("/")
+    if not text:
+        return ""
+    if "://" not in text:
+        text = "http://" + text
+    parsed = urlparse(text)
+    if parsed.port is None and parsed.scheme == "http":
+        text = text.replace(parsed.netloc, parsed.netloc + ":8080", 1)
+    return text
+
+
 # ---- talking to openHAB -----------------------------------------------------
 
 class OpenHAB:
@@ -406,6 +420,7 @@ class OpenHABBrand(HomeBrand):
     name = "openhab"
     display_name = "openHAB"
     pairs = True
+    settings = {"address": "url", "key": "token"}
 
     def __init__(self, config: Optional[dict] = None, storage=None,
                  client_factory: Optional[Callable[[str, str], Any]] = None):
@@ -419,11 +434,11 @@ class OpenHABBrand(HomeBrand):
 
     @property
     def url(self) -> str:
-        return self.config.get("url") or (self.storage.get("url") if self.storage else "") or ""
+        return address(self.setting("url"))
 
     @property
     def token(self) -> str:
-        return self.config.get("token") or ""
+        return self.setting("token")
 
     @property
     def paired(self) -> bool:
@@ -488,6 +503,7 @@ class OpenHABBrand(HomeBrand):
         await self.stop()
         if self.storage:
             self.storage.delete("url")
+            self.storage.delete("token")
 
     # ---- life cycle -------------------------------------------------------------
 
