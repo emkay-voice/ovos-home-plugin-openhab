@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#E64A19' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-openhab
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-home-plugin-openhab/main/icon.png' card_color='#E64A19' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-openhab
 
 [openHAB](https://www.openhab.org) as one brand of the one home for OpenVoiceOS, [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): openHAB's lights, outlets, blinds, thermostats and sensors, with openHAB's own rooms and scenes.
 

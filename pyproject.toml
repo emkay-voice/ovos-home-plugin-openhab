@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-home-plugin-openhab"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "openHAB as a brand of ovos-PHAL-plugin-home: openHAB's semantic model - locations, equipment and points - in the one home, over openHAB's own REST API and event stream, all in the house. Made for Emkay."
 readme = "README.md"
 license = {text = "Apache-2.0"}
