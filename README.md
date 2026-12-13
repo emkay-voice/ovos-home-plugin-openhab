@@ -44,6 +44,10 @@ If openHAB isn't found, or only lets signed-in users in (Settings → API Securi
 
 Against a real openHAB 4.3 (in a container) with a small semantic model: the home, setting lights, colour, blinds and the thermostat, and events from the stream. The tests run on the items that openHAB gave (`tests/items.json`). Reports from real houses are very welcome in the issues.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Smart home](https://github.com/orgs/emkay-voice/discussions/categories/smart-home) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-home-plugin-openhab/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
